@@ -1,0 +1,9 @@
+{
+  "expected_data_class": "PUBLIC",
+  "expected_domains": ["AI Engineering", "Software Architecture"],
+  "expected_fragment_types": ["CONCEPT", "ARCHITECTURE", "ALGORITHM", "DESIGN_PATTERN"],
+  "min_fragment_count": 3,
+  "max_fragment_count": 10,
+  "required_concepts": ["RRF", "RAG", "sqlite-vec", "nomic-embed-text", "SupervisorAgent"],
+  "notes": "Technical AI engineering conversation. No CLINICAL content. Should yield 4-8 fragments."
+}

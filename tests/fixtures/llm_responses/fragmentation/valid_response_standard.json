@@ -1,0 +1,62 @@
+[
+  {
+    "content": "Reciprocal Rank Fusion (RRF) combines results from multiple ranked lists using the formula: score(d) = sum(weight_i / (k + rank_i)) where k=60. The k parameter prevents high scores from dominating when a document appears at the very top of one list. RRF is particularly effective for hybrid search combining dense vector search and BM25 lexical search.",
+    "summary": "RRF formula and its role in hybrid search",
+    "fragment_type": "ALGORITHM",
+    "preliminary_tags": ["retrieval", "rrf", "hybrid_search", "ranking"],
+    "preliminary_domain": ["AI Engineering"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [1],
+    "confidence": 0.92,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  },
+  {
+    "content": "nomic-embed-text via Ollama is a strong local embedding model producing 768-dimensional float32 vectors. It runs entirely on-device with no API dependency, making it suitable for privacy-sensitive personal knowledge bases. Requires 'search_document:' prefix for corpus embeddings and 'search_query:' prefix for query embeddings.",
+    "summary": "nomic-embed-text characteristics and usage prefixes",
+    "fragment_type": "CONCEPT",
+    "preliminary_tags": ["embedding", "ollama", "nomic_embed_text", "local_llm"],
+    "preliminary_domain": ["AI Engineering"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [1],
+    "confidence": 0.88,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  },
+  {
+    "content": "sqlite-vec extends SQLite with a vec0 virtual table supporting ANN (approximate nearest neighbour) search on FLOAT[768] vectors. Embeddings and primary data coexist in a single .db file, eliminating the need for a separate vector database server. ANN queries use cosine similarity by default.",
+    "summary": "sqlite-vec vec0 table for zero-infrastructure vector storage",
+    "fragment_type": "ARCHITECTURE",
+    "preliminary_tags": ["sqlite_vec", "vector_database", "ann", "storage"],
+    "preliminary_domain": ["AI Engineering", "Software Architecture"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [3],
+    "confidence": 0.90,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  },
+  {
+    "content": "The SupervisorAgent pattern routes all inter-agent communication through a central orchestrator. Individual executor agents receive AgentTask and return AgentResult (both Pydantic models). No executor agent imports another. The supervisor builds a task DAG and uses asyncio semaphores to control concurrency. FAIL_FAST strategy stops on the first error; FAIL_SLOW collects all errors while storing successful results.",
+    "summary": "SupervisorAgent orchestration pattern for multi-agent pipelines",
+    "fragment_type": "DESIGN_PATTERN",
+    "preliminary_tags": ["supervisor_agent", "orchestration", "dag", "asyncio"],
+    "preliminary_domain": ["AI Engineering", "Software Architecture"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [5],
+    "confidence": 0.95,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  },
+  {
+    "content": "Kuzu is an embedded graph database with Cypher query language — the graph equivalent of SQLite. It requires no server process and stores data in a local directory. Suitable for knowledge graph edges where Cypher queries enable 2-hop traversal to find related fragments beyond direct similarity.",
+    "summary": "Kuzu embedded graph database as SQLite equivalent for graphs",
+    "fragment_type": "CONCEPT",
+    "preliminary_tags": ["kuzu", "graph_database", "cypher", "knowledge_graph"],
+    "preliminary_domain": ["AI Engineering", "Software Architecture"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [3],
+    "confidence": 0.87,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  }
+]

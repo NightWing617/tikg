@@ -1,0 +1,9 @@
+{
+  "expected_data_class": "PERSONAL",
+  "expected_domains": ["Algorithmic Trading", "Machine Learning"],
+  "expected_fragment_types": ["ALGORITHM", "STRATEGY", "CONCEPT"],
+  "min_fragment_count": 2,
+  "max_fragment_count": 8,
+  "required_concepts": ["Kelly Criterion", "expected value", "XGBoost", "win probability"],
+  "notes": "Personal/trading content. Not CLINICAL. Should be classified as PERSONAL (project-specific). Voyage AI fallback permitted."
+}

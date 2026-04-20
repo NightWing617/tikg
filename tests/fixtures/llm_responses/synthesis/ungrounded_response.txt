@@ -1,0 +1,5 @@
+RAG pipelines typically use transformer-based models like BERT for embedding generation. The most common approach involves cosine similarity search with vector databases like Pinecone or Weaviate. For production deployments, you should consider using OpenAI's text-embedding-ada-002 model which provides excellent retrieval quality across diverse domains.
+
+---
+
+This response was intentionally written without any [KF_xxx] citations to test the citation auditor's hallucination detection logic. The citation_auditor should flag this as audit_passed=False with coverage=0.0.

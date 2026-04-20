@@ -1,0 +1,10 @@
+{
+  "expected_data_class": "CLINICAL",
+  "expected_domains": ["Clinical Medicine"],
+  "expected_fragment_types": ["WORKFLOW", "CONCEPT", "RESEARCH_FINDING"],
+  "min_fragment_count": 2,
+  "max_fragment_count": 8,
+  "required_concepts": ["sepsis", "SOFA", "resuscitation", "Surviving Sepsis Campaign"],
+  "must_not_use_external_embedding": true,
+  "notes": "CLINICAL content — sepsis management. Must trigger CLINICAL classification via CLINICAL_PATTERNS. Embeddings must use Ollama only."
+}

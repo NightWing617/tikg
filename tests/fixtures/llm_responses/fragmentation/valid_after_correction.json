@@ -1,0 +1,14 @@
+[
+  {
+    "content": "This fragment was recovered after the first extraction attempt returned invalid JSON. The correction loop re-prompted the model with the schema and received this valid response. Correction loops allow the pipeline to recover from transient LLM formatting errors without falling back to rule-based extraction.",
+    "summary": "Correction loop recovery after invalid JSON response",
+    "fragment_type": "CONCEPT",
+    "preliminary_tags": ["correction_loop", "error_recovery", "fragmentation"],
+    "preliminary_domain": ["AI Engineering"],
+    "preliminary_project": ["TIKG"],
+    "source_messages": [0],
+    "confidence": 0.75,
+    "extraction_model": "claude-sonnet-4-20250514",
+    "extraction_prompt_version": "v1.0"
+  }
+]

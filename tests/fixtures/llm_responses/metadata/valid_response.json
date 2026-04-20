@@ -1,0 +1,7 @@
+{
+  "domain": ["AI Engineering", "Software Architecture"],
+  "project": ["TIKG"],
+  "tags": ["retrieval_augmented_generation", "vector_database", "embedding", "knowledge_graph"],
+  "data_class": "PUBLIC",
+  "confidence": 0.91
+}

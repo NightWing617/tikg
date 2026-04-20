@@ -1,0 +1,50 @@
+{
+  "uuid": "fixture-tech-uuid-001",
+  "name": "RAG Pipeline Architecture Discussion",
+  "created_at": "2025-01-15T09:00:00.000Z",
+  "updated_at": "2025-01-15T09:30:00.000Z",
+  "chat_messages": [
+    {
+      "uuid": "msg-t01-001",
+      "text": "I'm designing a RAG pipeline for my personal knowledge base. What embedding model should I use and how do I handle the retrieval step? I want something that runs locally without any API dependency for privacy reasons.",
+      "sender": "human",
+      "created_at": "2025-01-15T09:00:00.000Z",
+      "files": []
+    },
+    {
+      "uuid": "msg-t01-002",
+      "text": "For a local-first RAG pipeline, nomic-embed-text via Ollama is an excellent choice. It produces 768-dimensional float32 vectors, runs entirely on your machine with no API dependency, and achieves strong performance on retrieval benchmarks (MTEB). For retrieval, use a hybrid approach: combine dense vector search (cosine similarity via sqlite-vec) with BM25 full-text search (SQLite FTS5). Then fuse results using Reciprocal Rank Fusion (RRF). The RRF formula is: score(d) = sum(weight_i / (k + rank_i)) where k=60. This gives you the best of both lexical and semantic search without relying on any external API.",
+      "sender": "assistant",
+      "created_at": "2025-01-15T09:05:00.000Z",
+      "files": []
+    },
+    {
+      "uuid": "msg-t01-003",
+      "text": "How should I store the embeddings? I want something lightweight that does not require a separate server or database infrastructure.",
+      "sender": "human",
+      "created_at": "2025-01-15T09:10:00.000Z",
+      "files": []
+    },
+    {
+      "uuid": "msg-t01-004",
+      "text": "sqlite-vec is ideal for this use case. It adds a vec0 virtual table to SQLite that supports ANN (approximate nearest neighbour) search on float32 vectors with cosine similarity. You get embedding storage and retrieval within a single .db file, zero infrastructure overhead, and no server process required. The setup is: load the sqlite-vec extension, create a virtual table with FLOAT[768], and insert your embeddings alongside the primary data. For graph storage to capture relationships between knowledge fragments, Kuzu is the SQLite equivalent — an embedded graph database with full Cypher query language support and no server process required.",
+      "sender": "assistant",
+      "created_at": "2025-01-15T09:15:00.000Z",
+      "files": []
+    },
+    {
+      "uuid": "msg-t01-005",
+      "text": "What architecture pattern should I use for the agents in the pipeline? I want it to be testable and easy to extend over time.",
+      "sender": "human",
+      "created_at": "2025-01-15T09:20:00.000Z",
+      "files": []
+    },
+    {
+      "uuid": "msg-t01-006",
+      "text": "Use a SupervisorAgent pattern. A central supervisor builds a task DAG and dispatches work to executor agents via asyncio semaphore-controlled concurrency. The key design rules are: no executor agent imports another agent — all cross-agent communication routes exclusively through the supervisor. Each agent receives an AgentTask and returns an AgentResult, both validated Pydantic models. This makes the pipeline fully testable with mocked dependencies, observable via structured logging, and easy to extend with new agent types. Use FAIL_FAST execution strategy for query pipelines (stop immediately on retrieval failure) and FAIL_SLOW for ingestion (collect all errors but store whatever succeeded, maximising data throughput).",
+      "sender": "assistant",
+      "created_at": "2025-01-15T09:25:00.000Z",
+      "files": []
+    }
+  ]
+}

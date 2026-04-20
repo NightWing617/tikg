@@ -1,0 +1,65 @@
+{
+  "conversation_id": "CONV_fixture_clinical_02",
+  "source_platform": "claude",
+  "source_native_id": "fixture-clinical-02",
+  "title": "Sepsis Management Protocol",
+  "created_at": "2025-02-10T14:00:00",
+  "last_message_at": "2025-02-10T14:45:00",
+  "message_count": 4,
+  "human_message_count": 2,
+  "assistant_message_count": 2,
+  "raw_token_estimate": 900,
+  "content_hash": "def456fixture02",
+  "estimated_domain": "Clinical Medicine",
+  "ingestion_status": "PENDING",
+  "messages": [
+    {
+      "message_id": "MSG_c02_001",
+      "conversation_id": "CONV_fixture_clinical_02",
+      "role": "human",
+      "content": "I have a patient with suspected sepsis. GCS 14, BP 88/60, HR 118, RR 24, temp 38.9. SOFA score is 6. What's your approach to resuscitation?",
+      "created_at": "2025-02-10T14:00:00",
+      "message_index": 0,
+      "token_estimate": 55,
+      "has_code": false,
+      "has_attachments": false,
+      "has_pii_candidates": true
+    },
+    {
+      "message_id": "MSG_c02_002",
+      "conversation_id": "CONV_fixture_clinical_02",
+      "role": "assistant",
+      "content": "With a SOFA score of 6 and haemodynamic compromise, this meets septic shock criteria. Immediate priorities: 1) Blood cultures x2 before antibiotics. 2) IV access — two large-bore peripheral lines. 3) Piperacillin-tazobactam 4.5g IV stat plus vancomycin 25mg/kg IV if MRSA suspected. 4) 30mL/kg crystalloid bolus (normal saline or Hartmann's) over 3 hours. 5) Monitor lactate — target <2 mmol/L. 6) Noradrenaline via central line if MAP <65 despite adequate resuscitation. 7) Reassess with ABG, FBC, UEC, LFT, coagulation at 2 hours. SOFA reassessment at 6 hours.",
+      "created_at": "2025-02-10T14:10:00",
+      "message_index": 1,
+      "token_estimate": 145,
+      "has_code": false,
+      "has_attachments": false,
+      "has_pii_candidates": false
+    },
+    {
+      "message_id": "MSG_c02_003",
+      "conversation_id": "CONV_fixture_clinical_02",
+      "role": "human",
+      "content": "What are the key targets for the Surviving Sepsis Campaign bundle?",
+      "created_at": "2025-02-10T14:20:00",
+      "message_index": 2,
+      "token_estimate": 22,
+      "has_code": false,
+      "has_attachments": false,
+      "has_pii_candidates": false
+    },
+    {
+      "message_id": "MSG_c02_004",
+      "conversation_id": "CONV_fixture_clinical_02",
+      "role": "assistant",
+      "content": "The 1-hour SSC bundle: 1) Measure lactate. Remeasure if initial >2 mmol/L. 2) Blood cultures before antibiotics. 3) Broad-spectrum antibiotics within 1 hour of recognition. 4) 30mL/kg IV crystalloid for hypotension or lactate ≥4 mmol/L. 5) Vasopressors if patient hypotensive during/after resuscitation to maintain MAP ≥65 mmHg. Key quality indicators: time-to-antibiotics, lactate clearance >10% at 6 hours, urine output >0.5mL/kg/hr. These targets align with the Hour-1 Bundle published in Critical Care Medicine.",
+      "created_at": "2025-02-10T14:30:00",
+      "message_index": 3,
+      "token_estimate": 130,
+      "has_code": false,
+      "has_attachments": false,
+      "has_pii_candidates": false
+    }
+  ]
+}

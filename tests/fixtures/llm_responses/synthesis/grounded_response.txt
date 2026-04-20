@@ -1,0 +1,12 @@
+Reciprocal Rank Fusion (RRF) is the recommended approach for combining vector and full-text search results [KF_abc123def456]. The formula assigns each document a score based on its rank in each individual result list, using the formula score(d) = Σ weight_i / (k + rank_i) where k=60 [KF_abc123def456].
+
+For embedding storage, sqlite-vec provides a vec0 virtual table that enables ANN search within a standard SQLite database file [KF_def456abc789]. This eliminates the need for a dedicated vector database server, keeping the system lightweight and portable.
+
+The SupervisorAgent pattern ensures clean separation of concerns — no executor agent calls another directly, and all communication flows through the central orchestrator [KF_ghi789jkl012].
+
+---
+
+Follow-up questions worth exploring:
+- How does the k parameter in RRF affect result diversity?
+- What are the performance trade-offs of sqlite-vec versus dedicated vector stores at scale?
+- How should the SupervisorAgent handle partial pipeline failures in production?

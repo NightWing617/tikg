@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tikg"
+version = "1.1.0"
+description = "Time-Indexed Knowledge Graph — personal cognitive infrastructure"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "tiktoken>=0.6.0",
+    "httpx>=0.27.0",
+    "sqlite-vec>=0.1.0",
+    "kuzu>=0.4.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.4.0",
+    "tenacity>=8.2.0",
+    "python-dotenv>=1.0.0",
+    "python-dateutil>=2.9.0",
+    "presidio-analyzer>=2.2.0",
+    "presidio-anonymizer>=2.2.0",
+    "spacy>=3.7.0",
+]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.110.0", "uvicorn>=0.27.0", "sse-starlette>=1.8.0"]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "pytest-timeout>=2.3.0",
+    "respx>=0.21.0",
+]
+
+[project.scripts]
+tikg = "interfaces.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "ingestion", "agents", "tools", "orchestration", "storage", "interfaces"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["e2e: end-to-end tests requiring Ollama"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
